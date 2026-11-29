@@ -363,3 +363,78 @@ body.dark-mode .card {
 .darkmode-btn:hover {
   transform: scale(1.1);
 }
+
+/* ================= NOVO: IMAGEM DE FUNDO ================= */
+/* Coloque sua imagem na mesma pasta e troque "fundo.jpg" pelo nome dela */
+body {
+  background-image: url("fundo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* ================= NOVO: NOME DO SITE (AnimeDex) ================= */
+.topo {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.logo {
+  font-size: 48px;
+  margin: 0;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* ================= NOVO: PÁGINA DE LOGIN ================= */
+.login-box {
+  width: 320px;
+  max-width: 100%;
+  margin: 40px auto;
+  padding: 25px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.login-box h2 {
+  margin-top: 0;
+}
+
+.login-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: rgb(255, 215, 0);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background: rgb(220, 185, 0);
+}
+
+.login-box a {
+  color: rgb(255, 215, 0);
+}
+
+#msg-login {
+  margin-top: 10px;
+  font-size: 14px;
+}
