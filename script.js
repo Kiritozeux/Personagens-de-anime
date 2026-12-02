@@ -1,4 +1,3 @@
-
 const descricoes = {
     // ---------- 7 Pecados Capitais ----------
     "Escanor": "Pecado do Orgulho (Leão). Seu poder cresce com o sol e chega ao máximo ao meio-dia.",
@@ -60,5 +59,49 @@ function mostrar(indice) {
 document.querySelector(".proximo").addEventListener("click", () => mostrar(atual + 1));
 document.querySelector(".anterior").addEventListener("click", () => mostrar(atual - 1));
  
-// Opcional: troca sozinho a cada 4 segundos
-setInterval(() => mostrar(atual + 1), 4000);
+// Troca sozinho a cada 4 segundos (pode ser pausado)
+// Se a pessoa prefere menos movimento no sistema, já começa pausado
+let pausado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const botaoPausa = document.querySelector(".pausa");
+
+function atualizarPausa() {
+  botaoPausa.textContent = pausado ? "▶" : "⏸";
+  botaoPausa.setAttribute("aria-label", pausado ? "Reproduzir carrossel" : "Pausar carrossel");
+}
+
+botaoPausa.addEventListener("click", () => {
+  pausado = !pausado;
+  atualizarPausa();
+});
+
+setInterval(() => { if (!pausado) mostrar(atual + 1); }, 4000);
+atualizarPausa();
+
+// ================= ACESSIBILIDADE =================
+// Tamanho da letra: muda o tamanho base da página (100% = normal)
+let tamanhoFonte = Number(localStorage.getItem("fonte")) || 100;
+document.documentElement.style.fontSize = tamanhoFonte + "%";
+
+function mudarFonte(passo) {
+  tamanhoFonte = passo === 0 ? 100 : Math.min(160, Math.max(80, tamanhoFonte + passo));
+  document.documentElement.style.fontSize = tamanhoFonte + "%";
+  localStorage.setItem("fonte", tamanhoFonte);
+}
+
+// Alto contraste
+if (localStorage.getItem("contraste") === "sim") {
+  document.body.classList.add("alto-contraste");
+}
+
+function altoContraste() {
+  const ativo = document.body.classList.toggle("alto-contraste");
+  localStorage.setItem("contraste", ativo ? "sim" : "nao");
+}
+
+// ================= CONTATO =================
+document.getElementById("form-contato").addEventListener("submit", (e) => {
+  e.preventDefault();   // não recarrega a página
+  const nome = document.getElementById("nome").value.trim();
+  document.getElementById("msg-contato").textContent = "Obrigado, " + nome + "! Sua mensagem foi enviada.";
+  e.target.reset();
+});
