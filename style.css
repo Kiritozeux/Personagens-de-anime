@@ -1,6 +1,6 @@
 .carrossel {
   position: relative;
-  width: 600px;
+  width: 37.5rem;
   max-width: 100%;
   margin: 20px auto;
   overflow: hidden;          /* esconde as imagens fora da janela */
@@ -15,7 +15,7 @@
 .slides img {
   width: 100%;               /* cada imagem ocupa a janela inteira */
   flex-shrink: 0;
-  height: 340px;
+  height: 21rem;
   object-fit: cover;         /* evita deformar a imagem */
 }
 
@@ -37,13 +37,20 @@
   background: rgba(0, 0, 0, 0.8);
 }
 
+.pausa {
+  top: auto;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .anterior { left: 10px; }
 .proximo  { right: 10px; }
 body {
   padding: 25px;
   background-color: white;
   color: rgb(255, 215, 0);
-  font-size: 25px;
+  font-size: 1.5rem;
 }
 
 .dark-mode {
@@ -58,25 +65,25 @@ body.dark-mode .card {
 
 
 
-/* Container: cards lado a lado */
+/* Container: grade onde todos os cards têm o mesmo tamanho */
 .container {
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 11rem);
+  grid-auto-rows: 1fr;          /* todas as linhas com a mesma altura */
   justify-content: center;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 20px;
-  overflow-x: auto;
+  gap: 1rem;
+  padding: 1.25rem;
 }
 
 /* Configuração geral dos cards */
 .card {
-  width: 150px;
-  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;       /* botão sempre no fim do card */
+  align-items: center;
   border-radius: 12px;
-  padding: 10px;
+  padding: 0.7rem;
   text-align: center;
-  font-size: 13px;
+  font-size: 0.9rem;
   transition: 0.3s;
 }
 
@@ -85,12 +92,15 @@ body.dark-mode .card {
 }
 
 .card h2 {
-  font-size: 16px;
-  margin: 8px 0;
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
 }
 
+/* Todas as imagens com o mesmo formato */
 .card img {
-  width: 80%;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
   border-radius: 5px;
 }
 
@@ -98,16 +108,17 @@ body.dark-mode .card {
 .card button {
   color: white;
   border: none;
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
   border-radius: 8px;
   cursor: pointer;
+  margin-top: auto;             /* empurra o botão para o fim do card */
 }
 
 /* Texto que aparece ao clicar em "Saiba mais" */
 .card p.info {
   display: none;
-  margin-top: 8px;
+  margin: 0.5rem 0;
 }
 
 .card p.info.ativo {
@@ -344,24 +355,95 @@ body.dark-mode .card {
 
 
 
-.darkmode-btn {
+/* ================= ACESSIBILIDADE ================= */
+.acessibilidade {
   position: fixed;
-  top: 20px;
-  right: 20px;          /* canto superior direito */
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;   /* deixa redondo */
-  border: none;
-  background: #000000;
-  font-size: 24px;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  transition: 0.3s;
-  z-index: 1000;        /* fica por cima de tudo */
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 1000;                /* fica por cima de tudo */
 }
 
-.darkmode-btn:hover {
-  transform: scale(1.1);
+.acessibilidade button {
+  min-width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 2px solid white;
+  background: #000000;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.acessibilidade button:hover {
+  background: #333333;
+}
+
+/* Foco visível para quem usa teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgb(0, 150, 255);
+  outline-offset: 2px;
+}
+
+/* Link para pular o menu (aparece só ao apertar Tab) */
+.pular {
+  position: absolute;
+  left: 10px;
+  top: -60px;
+  padding: 10px 14px;
+  background: white;
+  color: black;
+  font-size: 16px;
+  z-index: 2000;
+}
+
+.pular:focus {
+  top: 10px;
+}
+
+/* Alto contraste */
+body.alto-contraste {
+  background-image: none;
+  background-color: black;
+  color: rgb(255, 255, 0);
+}
+
+body.alto-contraste .card {
+  background: black;
+  color: white;
+  border: 3px solid rgb(255, 255, 0);
+  box-shadow: none;
+}
+
+body.alto-contraste .card button {
+  background: rgb(255, 255, 0);
+  color: black;
+  font-weight: bold;
+}
+
+body.alto-contraste .menu {
+  background: black;
+  border: 2px solid rgb(255, 255, 0);
+}
+
+body.alto-contraste .menu a {
+  color: rgb(255, 255, 0);
+}
+
+body.alto-contraste .menu .login a {
+  background: rgb(255, 255, 0);
+  color: black;
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
 
 /* ================= NOVO: IMAGEM DE FUNDO ================= */
@@ -381,10 +463,54 @@ body {
 }
 
 .logo {
-  font-size: 48px;
+  font-size: 3rem;
   margin: 0;
   letter-spacing: 3px;
   text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* ================= MENU (NAV BAR) ================= */
+.menu {
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  margin: 0.5rem auto 1rem;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;              /* quebra linha no celular / letra grande */
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 0.4rem 0.7rem;
+  color: white;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Botão de login em destaque */
+.menu .login a {
+  background: rgb(255, 215, 0);
+  color: black;
+  font-weight: bold;
+  padding: 0.4rem 1.2rem;
+}
+
+.menu .login a:hover {
+  background: rgb(220, 185, 0);
 }
 
 /* ================= NOVO: PÁGINA DE LOGIN ================= */
@@ -396,7 +522,7 @@ body {
   border-radius: 12px;
   background: rgba(0, 0, 0, 0.75);
   color: white;
-  font-size: 16px;
+  font-size: 1rem;
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
@@ -437,4 +563,65 @@ body {
 #msg-login {
   margin-top: 10px;
   font-size: 14px;
+}
+
+/* ================= CONTATO ================= */
+.contato {
+  max-width: 37.5rem;
+  margin: 1rem auto 2rem;
+  text-align: center;
+}
+
+.banner-contato {
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;            /* não deforma a imagem */
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+#form-contato {
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  font-size: 1rem;
+  text-align: left;
+}
+
+#form-contato label {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+#form-contato input,
+#form-contato textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem;
+  margin-bottom: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+#form-contato button {
+  width: 100%;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 8px;
+  background: rgb(255, 215, 0);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#form-contato button:hover {
+  background: rgb(220, 185, 0);
+}
+
+#msg-contato {
+  margin: 0.8rem 0 0;
+  text-align: center;
 }
