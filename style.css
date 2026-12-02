@@ -572,12 +572,64 @@ body {
   text-align: center;
 }
 
-.banner-contato {
-  width: 100%;
-  height: 16rem;
-  object-fit: cover;            /* não deforma a imagem */
+/* ================= RODAPÉ ================= */
+.rodape {
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  text-align: center;
+  font-size: 1rem;
   border-radius: 12px;
-  margin-bottom: 1rem;
+  padding: 1.5rem 1rem;
+  margin: 2rem auto 0;
+}
+
+.rodape-logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin: 0 0 0.5rem;
+  color: rgb(255, 215, 0);
+}
+
+.rodape ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+}
+
+.rodape a {
+  color: white;
+  text-decoration: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+}
+
+.rodape a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.rodape-copy,
+.rodape-aviso {
+  margin: 0.3rem 0;
+  font-size: 0.85rem;
+}
+
+.rodape-aviso {
+  opacity: 0.8;
+}
+
+body.alto-contraste .rodape {
+  background: black;
+  border: 2px solid rgb(255, 255, 0);
+}
+
+body.alto-contraste .rodape a,
+body.alto-contraste .rodape-logo {
+  color: rgb(255, 255, 0);
 }
 
 #form-contato {
