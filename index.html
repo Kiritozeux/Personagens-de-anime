@@ -9,22 +9,31 @@
 </head>
 <body>
 
+    <a class="pular" href="#inicio">Pular para o conteúdo</a>
+
+    <div class="acessibilidade" role="group" aria-label="Opções de acessibilidade">
+        <button onclick="mudarFonte(-10)" aria-label="Diminuir tamanho da letra">A-</button>
+        <button onclick="mudarFonte(0)" aria-label="Tamanho padrão da letra">A</button>
+        <button onclick="mudarFonte(10)" aria-label="Aumentar tamanho da letra">A+</button>
+        <button class="contraste-btn" onclick="altoContraste()" aria-label="Alto contraste">◐</button>
+        <button class="darkmode-btn" onclick="myFunction()" aria-label="Modo escuro">☀️</button>
+    </div>
+
     <header class="topo">
         <h1 class="logo">AnimeDex</h1>
     </header>
 
-    <ul>
-        <li><a href="#inicio">inicio</a></li>
-        <li><a href="#7pecados">7 pecados </a></li>
-        <li><a href="#sao">Sword Art Online</a></li>
-        <li><a href="#sololeveling">Solo Leveling</a></li>
-        <li><a href="#contato">Contact</a></li>
-        <li><a href="login.html">Login</a></li>
-      </ul>
-      
-      <button class="darkmode-btn" onclick="myFunction()">☀️</button>
-      
-      
+    <nav class="menu" aria-label="Menu principal">
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#7pecados">7 Pecados</a></li>
+            <li><a href="#sao">Sword Art Online</a></li>
+            <li><a href="#sololeveling">Solo Leveling</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li class="login"><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
       <section id="inicio"></section>
       <h3>Nesse site você encontrará coisas sobre os seus Personagens favoritos de animes </h3>
 
@@ -35,8 +44,9 @@
           <img src="SoloLeviling.jpg" alt="Leveling 3">
         </div>
       
-        <button class="seta anterior">❮</button>
-        <button class="seta proximo">❯</button>
+        <button class="seta anterior" aria-label="Imagem anterior">❮</button>
+        <button class="seta proximo" aria-label="Próxima imagem">❯</button>
+        <button class="seta pausa" aria-label="Pausar carrossel">⏸</button>
       </div>
 
 
@@ -234,6 +244,27 @@
 
     </div>
       
+
+      <!-- ================= CONTATO ================= -->
+      <section id="contato"><h2>Contato</h2></section>
+
+      <div class="contato">
+        <img class="banner-contato" src="Personagens.jpg" alt="Vários personagens de animes juntos">
+
+        <form id="form-contato">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" required>
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" required>
+
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" rows="4" required></textarea>
+
+          <button type="submit">Enviar</button>
+          <p id="msg-contato" role="status"></p>
+        </form>
+      </div>
 
 </body>
 </html>
